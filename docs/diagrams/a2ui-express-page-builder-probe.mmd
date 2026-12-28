@@ -1,0 +1,26 @@
+flowchart TD
+  NewPage[New-page request] --> PageAgent[Page-builder agent]
+  PageAgent --> Build[build_express_page]
+  Build --> Scaffold[Emit root, section wrappers, and loading content]
+  Scaffold --> Designers[Fill sections concurrently]
+  Designers --> SectionExpress[Section-scoped update Express]
+  SectionExpress --> SectionCompile[SDK compiles against scaffold state]
+  SectionCompile --> SectionScope[Check component IDs, references, and data paths]
+  SectionScope -->|Allowed| SectionActivity[Emit section update activity]
+  SectionScope -->|Rejected| Designers
+  SectionActivity --> Review[Final page review]
+  Review -->|No changes| BuiltPage[Assembled page]
+  Review -->|Corrections| ReviewExpress[Section-scoped update Express]
+  ReviewExpress --> ReviewCompile[SDK compiles against current state]
+  ReviewCompile --> ReviewScope[Check correction IDs, references, and data paths]
+  ReviewScope -->|Allowed| ReviewActivity[Emit correction activity]
+  ReviewScope -->|Rejected| Review
+  ReviewActivity --> BuiltPage
+
+  Edit[Existing-page edit] --> PageAgent
+  PageAgent --> Update[render_express_page_update]
+  Update --> History[Replay accepted activities into SDK RendererState]
+  History --> TargetedExpress[Model authors targeted update Express]
+  TargetedExpress --> EditCompile[SDK applies Express to current state]
+  EditCompile --> EmitEdit[Emit compiled A2UI updates]
+  EmitEdit --> BuiltPage

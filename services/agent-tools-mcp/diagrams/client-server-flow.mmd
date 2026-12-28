@@ -1,0 +1,21 @@
+flowchart LR
+  Service["agent-tools-mcp<br/>Streamable HTTP server"]
+  AgentAPI["agent-api<br/>FastAPI and AG-UI"]
+  Browser["Browser<br/>MCP tools probe UI"]
+  McpAppsBrowser["Browser<br/>MCP Apps probe chat and iframe"]
+  Runtime["CopilotKit Runtime<br/>probe-scoped MCP Apps middleware"]
+  WebRoute["Next.js Route Handler<br/>MCP client"]
+  Codex["Codex"]
+  Cursor["Cursor"]
+  Postman["Postman CLI / MCP Inspector"]
+
+  Browser <-->|discovery requests and tool results| WebRoute
+  WebRoute <-->|HTTP: initialize, list tools, and call tool| Service
+  McpAppsBrowser <-->|AG-UI chat and MCP App iframe| Runtime
+  Runtime <-->|AG-UI run with injected MCP tool| AgentAPI
+  Runtime <-->|MCP: tool discovery, tool call, and ui:// resource read| Service
+  McpAppsBrowser -->|iframe tool calls proxied by host| Runtime
+  Codex <-->|HTTP: initialize and tool calls| Service
+  Cursor <-->|HTTP: initialize and tool calls| Service
+  Postman <-->|HTTP: discovery and tool calls| Service
+  Service <-->|AG-UI prompt request and response| AgentAPI

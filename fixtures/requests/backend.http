@@ -1,0 +1,23 @@
+@backendUrl = http://127.0.0.1:8003
+
+### Backend health
+# @name healthz
+GET {{backendUrl}}/healthz
+
+### Direct AG-UI agent smoke
+# @name agentSmoke
+POST {{backendUrl}}/
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "threadId": "{{$uuid}}",
+  "runId": "{{$uuid}}",
+  "messages": [
+    {
+      "id": "{{$uuid}}",
+      "role": "user",
+      "content": "Reply with exactly: sandbox model is ready."
+    }
+  ]
+}

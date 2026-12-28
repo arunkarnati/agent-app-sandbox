@@ -1,0 +1,56 @@
+flowchart LR
+  Browser[User browser]
+
+  subgraph Apps[Applications]
+    Web[apps/web<br/>Next.js agent application<br/>CopilotKit UI and Runtime]
+  end
+
+  subgraph Services[services/]
+    AgentAPI[agent-api<br/>FastAPI, Pydantic AI Agent<br/>AG-UI adapter]
+    ListingResearchAgent[listing_research_agent<br/>delegated child run]
+    ListingBriefSkill[listing-brief<br/>allowlisted SKILL.md instructions]
+    AgentToolsMCP[agent-tools-mcp<br/>MCP server; modular tool groups]
+  end
+
+  subgraph Observability[Optional observability]
+    Jaeger[Jaeger<br/>OTLP trace receiver and UI<br/>in-memory local storage]
+  end
+
+  subgraph Packages[packages/]
+    ListingData[listing-data<br/>validated listing contract and fixture]
+  end
+
+  subgraph External[External systems]
+    Gemini[Google AI Studio<br/>Gemini API]
+    AgentRuntime[Configured DEV agent runtime<br/>selected by local provider mapping]
+    subgraph MCPHost[MCP host application: Codex]
+      MCPClient[MCP client connection]
+    end
+  end
+
+  subgraph DeveloperTools[Developer tooling]
+    Developer[Developer]
+    MCPInspector[MCP Inspector<br/>local web UI]
+  end
+
+  Browser <-->|web UI and chat| Web
+  Web <-->|AG-UI over HTTP| AgentAPI
+  Web <-->|server-side connector API over HTTP/SSE| AgentRuntime
+  Web -->|OTLP/HTTP traces when enabled| Jaeger
+  AgentAPI -->|OTLP/HTTP traces when enabled| Jaeger
+  Web <-->|MCP client over Streamable HTTP<br/>dashboard probe| AgentToolsMCP
+  Web -.->|health checks, controls, capability inventory, and developer tools| AgentAPI
+  Web -.->|health checks and start/stop controls| AgentToolsMCP
+  Web -.->|starts Inspector and MCP when needed| MCPInspector
+  Browser <-->|Inspector web UI| MCPInspector
+  MCPInspector <-->|MCP over Streamable HTTP<br/>127.0.0.1:8000/mcp| AgentToolsMCP
+  AgentAPI <-->|model requests and responses| Gemini
+  AgentAPI -->|uses shared data contract| ListingData
+  AgentAPI -->|delegates through backend tool| ListingResearchAgent
+  ListingResearchAgent -->|loads validated synthetic record| ListingData
+  AgentAPI -.->|loads instructions on demand| ListingBriefSkill
+  AgentToolsMCP <-->|run_agent uses AG-UI over HTTP| AgentAPI
+  MCPClient <-->|MCP over Streamable HTTP<br/>127.0.0.1:8000/mcp| AgentToolsMCP
+  AgentToolsMCP -->|uses shared data contract| ListingData
+  Developer -->|starts locally| Web
+  Developer -->|starts or stops independently| Jaeger

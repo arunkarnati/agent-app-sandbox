@@ -1,0 +1,87 @@
+flowchart LR
+  subgraph Routes[Web routes]
+    Dashboard[Dashboard<br/>/]
+    ProbeIndex[Probe index<br/>/probes]
+    ProbeRoute[Probe workflow<br/>/probes/&lt;name&gt;]
+    PlaygroundIndex[Playground index<br/>/playgrounds]
+    PlaygroundRoute[Playground space<br/>/playgrounds/&lt;space-id&gt;]
+    ReferencesRoute[References index<br/>/references]
+    ProtocolReference[Protocol Explorer<br/>/references/protocols]
+    BrowserStorageReference[Browser storage reference<br/>/references/browser-storage]
+    DiagramsIndex[Mermaid diagram catalog<br/>/diagrams]
+    DiagramPage[Direct diagram URL<br/>/diagrams/&lt;diagram-id&gt;]
+    IntegrationsRoute[Service workbench directory<br/>/integrations]
+    IntegrationPage[Connector workbench<br/>/integrations/&lt;namespace&gt;]
+    ServiceGuide[Service guide<br/>/service-guides/&lt;service-id&gt;]
+    GlobalHeader[Compact app header<br/>global search and shortcuts]
+  end
+
+  subgraph ProbeStructure[Probe structure]
+    ProbeCatalog[Probe catalog]
+    ProbeShell[Shared chat and inspector components<br/>probe-scoped session]
+    ProbeFeature[Probe-specific workflow]
+    ProbeCatalog --> ProbeRoute
+    ProbeRoute --> ProbeShell --> ProbeFeature
+  end
+
+  subgraph ReferenceStructure[Reference structure]
+    ReferenceCatalog[referenceCatalog.ts]
+    ReferenceEntry[Reference page]
+    ReferenceCatalog --> ReferenceEntry
+  end
+
+  subgraph DiagramStructure[Mermaid diagram structure]
+    DiagramCatalog[diagramCatalog.ts]
+    DiagramViewer[On-demand viewer<br/>fit, zoom, pan, source]
+    DocumentationLink[Documentation diagram link]
+    DiagramCatalog --> DiagramPage --> DiagramViewer
+    DiagramCatalog --> DiagramsIndex
+    DocumentationLink --> DiagramViewer
+  end
+
+  subgraph PlaygroundStructure[Playground structure]
+    PlaygroundCatalog[playgroundCatalog.ts]
+    PlaygroundSpace[Registered space component]
+    Fixtures[Local fixtures]
+    PlaygroundCatalog --> PlaygroundSpace --> Fixtures
+  end
+
+  subgraph IntegrationStructure[Integration structure]
+    IntegrationCatalog[integrationCatalog.tsx]
+    IntegrationShell[Shared integration shell]
+    Workbench[Provider workbench]
+    LocalConfig[Ignored local profile and environment]
+    ProviderAdapter[Server-side provider adapter]
+    ServiceInspector[Provider-neutral run inspector]
+    SharedCapabilities[Selected shared UI capabilities]
+    IntegrationCatalog --> IntegrationPage --> IntegrationShell --> Workbench
+    LocalConfig --> ProviderAdapter
+    Workbench --> ProviderAdapter
+    ProviderAdapter --> Workbench
+    Workbench --> ServiceInspector
+    Workbench --> SharedCapabilities
+  end
+
+  AgentInspector[Shared agent-run inspector panels]
+
+  GlobalHeader --> Dashboard
+  GlobalHeader --> ProbeIndex
+  GlobalHeader --> PlaygroundIndex
+  GlobalHeader --> PlaygroundRoute
+  GlobalHeader --> ReferencesRoute
+  GlobalHeader --> BrowserStorageReference
+  GlobalHeader --> ProtocolReference
+  GlobalHeader --> DiagramsIndex
+  GlobalHeader --> DiagramPage
+  GlobalHeader --> IntegrationsRoute
+  GlobalHeader --> IntegrationPage
+  GlobalHeader --> ServiceGuide
+  ProbeIndex --> ProbeCatalog
+  ProbeRoute -.->|local agent/run context| AgentInspector
+  Dashboard -.->|service context| AgentInspector
+  PlaygroundIndex --> PlaygroundCatalog
+  PlaygroundRoute --> PlaygroundCatalog
+  ReferencesRoute --> ReferenceCatalog
+  ProtocolReference --> ReferenceEntry
+  BrowserStorageReference --> ReferenceEntry
+  IntegrationsRoute --> IntegrationCatalog

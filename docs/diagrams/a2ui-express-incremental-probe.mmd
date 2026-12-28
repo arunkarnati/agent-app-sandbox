@@ -1,0 +1,15 @@
+flowchart LR
+  Prompt[Follow-up request] --> Agent[Incremental Express agent]
+  Prior[Prior successful tool results] --> Agent
+  Agent -->|surface update Express| Compiler[SDK Express compiler]
+  Compiler --> Ops[updateComponents + updateDataModel]
+  Shell[Browser-owned empty surface shell] --> Validate[SDK validates history + new operations]
+  Prior --> Validate[SDK validates history + new operations]
+  Ops --> Validate
+  Validate --> Activity[a2ui-surface activity]
+  Ops --> Result[Successful tool result with source + emitted operations]
+  Result --> Conversation[AG-UI conversation history]
+  Conversation -->|next turn| Prior
+  Activity --> Browser[CopilotKit browser]
+  Browser --> Surface[Persistent probe surface]
+  Shell --> Surface

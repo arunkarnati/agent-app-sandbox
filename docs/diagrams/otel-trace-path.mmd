@@ -1,0 +1,16 @@
+flowchart LR
+  Browser[Browser]
+  Web[Next.js server<br/>CopilotKit Runtime]
+  MCPClient[MCP host or dashboard client]
+  MCP[Agent Tools MCP<br/>Streamable HTTP]
+  API[Agent API<br/>FastAPI and Pydantic AI]
+  Jaeger[Jaeger v2<br/>OTLP receiver and trace UI]
+
+  Browser -->|chat request| Web
+  Web -->|AG-UI HTTP<br/>W3C trace context| API
+  Web -->|MCP over HTTP<br/>no parent context| MCP
+  MCPClient -->|MCP over HTTP| MCP
+  MCP -->|AG-UI HTTP<br/>W3C trace context| API
+  Web -->|OTLP/HTTP spans| Jaeger
+  MCP -->|OTLP/HTTP spans| Jaeger
+  API -->|OTLP/HTTP spans| Jaeger

@@ -1,0 +1,13 @@
+<a2ui>
+root = Card(content)
+content = Column([title, price, property_type, location, property_details, description, highlights, status, template_source])
+title = Text($/title)
+price = Text($/price)
+property_type = Text($/property_type, variant="caption")
+location = Text($/location)
+property_details = Text($/property_details, variant="caption")
+description = Text($/description)
+highlights = Text($/highlights, variant="caption")
+status = Text($/status, variant="caption")
+template_source = Text($/template_source, variant="caption")
+</a2ui>

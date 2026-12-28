@@ -1,0 +1,42 @@
+[project]
+name = "agent-stack-sandbox-agent-api"
+version = "0.1.0"
+description = "FastAPI and Pydantic AI agent API for the agent stack sandbox"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "a2ui-agent-sdk==0.14.1",
+    "agent-stack-sandbox-listing-data",
+    "fastapi>=0.165.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2",
+    "opentelemetry-instrumentation-fastapi>=0.66b3",
+    "opentelemetry-sdk>=1.45.3",
+    "pydantic-ai>=2.77.0",
+    "pydantic-ai-slim[ag-ui,google]>=2.71.0",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv.sources]
+agent-stack-sandbox-listing-data = { path = "../../packages/listing-data", editable = true }
+
+[project.scripts]
+agent-stack-sandbox-agent-api = "agent_api:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agent_api"
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,187 @@
+{
+  "format": "agent-stack-a2ui-replay",
+  "formatVersion": 1,
+  "id": "fixture-synthetic-express-thread",
+  "name": "Synthetic Express summary thread",
+  "capturedAt": "2026-11-25T12:00:00.000Z",
+  "messages": [
+    {
+      "id": "fixture-user-1",
+      "role": "user",
+      "content": "Render a summary card for the synthetic Cedar workspace."
+    },
+    {
+      "id": "fixture-assistant-tool-call-1",
+      "role": "assistant",
+      "toolCalls": [
+        {
+          "id": "fixture-call-1",
+          "type": "function",
+          "function": {
+            "name": "render_express_surface",
+            "arguments": "{\"express_source\":\"<a2ui>\\nroot = Card(content)\\ncontent = Column([title, summary, status])\\ntitle = Text($/title)\\nsummary = Text($/summary)\\nstatus = Text($/status)\\n$/title = \\\"Cedar Workspace\\\"\\n$/summary = \\\"Synthetic workspace ready for review.\\\"\\n$/status = \\\"Active\\\"\\n</a2ui>\"}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-a2ui-activity-1",
+      "role": "activity",
+      "activityType": "a2ui-surface",
+      "content": {
+        "a2ui_operations": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "synthetic-summary",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "synthetic-summary",
+              "components": [
+                { "id": "root", "component": "Card", "child": "content" },
+                {
+                  "id": "content",
+                  "component": "Column",
+                  "children": ["title", "summary", "status"]
+                },
+                {
+                  "id": "title",
+                  "component": "Text",
+                  "text": { "@path": "/title" },
+                  "variant": "body"
+                },
+                {
+                  "id": "summary",
+                  "component": "Text",
+                  "text": { "@path": "/summary" }
+                },
+                {
+                  "id": "status",
+                  "component": "Text",
+                  "text": { "@path": "/status" },
+                  "variant": "caption"
+                }
+              ]
+            }
+          },
+          {
+            "version": "1.0",
+            "updateDataModel": {
+              "surfaceId": "synthetic-summary",
+              "path": "/",
+              "value": {
+                "title": "Cedar Workspace",
+                "summary": "Synthetic workspace ready for review.",
+                "status": "Active"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixture-tool-result-1",
+      "role": "tool",
+      "toolCallId": "fixture-call-1",
+      "content": "{\"express_source\":\"<a2ui>\\nroot = Card(content)\\ncontent = Column([title, summary, status])\\ntitle = Text($/title)\\nsummary = Text($/summary)\\nstatus = Text($/status)\\n$/title = \\\"Cedar Workspace\\\"\\n$/summary = \\\"Synthetic workspace ready for review.\\\"\\n$/status = \\\"Active\\\"\\n</a2ui>\"}"
+    },
+    {
+      "id": "fixture-assistant-final-1",
+      "role": "assistant",
+      "content": "The synthetic Cedar summary is ready."
+    },
+    {
+      "id": "fixture-user-2",
+      "role": "user",
+      "content": "Change the workspace status to Ready for review."
+    },
+    {
+      "id": "fixture-assistant-tool-call-2",
+      "role": "assistant",
+      "toolCalls": [
+        {
+          "id": "fixture-call-2",
+          "type": "function",
+          "function": {
+            "name": "render_express_surface",
+            "arguments": "{\"express_source\":\"<a2ui>\\nroot = Card(content)\\ncontent = Column([title, summary, status])\\ntitle = Text($/title)\\nsummary = Text($/summary)\\nstatus = Text($/status)\\n$/title = \\\"Cedar Workspace\\\"\\n$/summary = \\\"Synthetic workspace ready for review.\\\"\\n$/status = \\\"Ready for review\\\"\\n</a2ui>\"}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-a2ui-activity-2",
+      "role": "activity",
+      "activityType": "a2ui-surface",
+      "content": {
+        "a2ui_operations": [
+          {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "synthetic-summary",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+            }
+          },
+          {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "synthetic-summary",
+              "components": [
+                { "id": "root", "component": "Card", "child": "content" },
+                {
+                  "id": "content",
+                  "component": "Column",
+                  "children": ["title", "summary", "status"]
+                },
+                {
+                  "id": "title",
+                  "component": "Text",
+                  "text": { "@path": "/title" },
+                  "variant": "body"
+                },
+                {
+                  "id": "summary",
+                  "component": "Text",
+                  "text": { "@path": "/summary" }
+                },
+                {
+                  "id": "status",
+                  "component": "Text",
+                  "text": { "@path": "/status" },
+                  "variant": "caption"
+                }
+              ]
+            }
+          },
+          {
+            "version": "1.0",
+            "updateDataModel": {
+              "surfaceId": "synthetic-summary",
+              "path": "/",
+              "value": {
+                "title": "Cedar Workspace",
+                "summary": "Synthetic workspace ready for review.",
+                "status": "Ready for review"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fixture-tool-result-2",
+      "role": "tool",
+      "toolCallId": "fixture-call-2",
+      "content": "{\"express_source\":\"<a2ui>\\nroot = Card(content)\\ncontent = Column([title, summary, status])\\ntitle = Text($/title)\\nsummary = Text($/summary)\\nstatus = Text($/status)\\n$/title = \\\"Cedar Workspace\\\"\\n$/summary = \\\"Synthetic workspace ready for review.\\\"\\n$/status = \\\"Ready for review\\\"\\n</a2ui>\"}"
+    },
+    {
+      "id": "fixture-assistant-final",
+      "role": "assistant",
+      "content": "The synthetic summary is ready for review."
+    }
+  ]
+}

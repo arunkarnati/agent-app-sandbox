@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Browser
+    Prompt[User prompt] --> Chat[Copilot chat]
+    Messages[CopilotKit agent messages] --> Chat
+    Messages -->|activity messages| Hook[Surface update hook]
+    Hook --> FrontendFilter[Filter surface and catalog]
+    FrontendFilter --> Renderer[A2UI v1.0 provider] --> Preview[Generated surface]
+    Messages --> Inspector[Inspector panels]
+  end
+  subgraph NextServer[Next.js server]
+    Runtime[CopilotKit runtime] -->|dispatch demo_agent| HttpAgent[HttpAgent]
+    HttpAgent -->|forward events| Runtime
+  end
+  subgraph PythonBackend[FastAPI backend]
+    AGUI[FastAPI AG-UI adapter] --> Agent[Pydantic AI agent]
+    Agent --> Tool{A2UI render tool}
+    Tool -->|render_summary_surface| Summary[Fixed Express card source with values]
+    Summary --> Compiler[Compile A2UI Express]
+    Tool -->|render_express_surface| Express[Model-authored Express source]
+    Express --> Compiler
+    Compiler --> Operations[Complete v1.0 operations]
+    Operations --> Split[Split structure and data]
+    Split --> Scaffold[Structure snapshot]
+    Scaffold -->|same activity ID| Hydration[Structure and data snapshot]
+    Scaffold -->|ctx.emit| AGUI
+    Hydration -->|ctx.emit, after structure| AGUI
+    Operations --> ToolResult[Tool result with source and operations]
+    ToolResult --> Agent
+  end
+  subgraph ModelService[Google AI Studio]
+    Gemini[Gemini model API]
+  end
+  Chat -->|run request| Runtime
+  HttpAgent -->|HTTP AG-UI request| AGUI
+  Agent -->|run and tool events| AGUI
+  AGUI -->|AG-UI event stream| HttpAgent
+  Runtime -->|agent messages| Messages
+  Agent -->|model request| Gemini
+  Gemini -->|model response with tool call| Agent

@@ -1,0 +1,140 @@
+{
+  "scenario": "authored-sale-listing-v1.0",
+  "title": "Authored sale listing",
+  "description": "An authored listing card hydrated with a synthetic sale-listing fixture.",
+  "source_artifact": {
+    "artifact_id": "sample-sale-listings-v1",
+    "artifact_type": "sale_listing_collection",
+    "source": "backend-fixture",
+    "record_id": "LISTING-1",
+    "synthetic": true
+  },
+  "express_source": "<a2ui>\nroot = Card(content)\ncontent = Column([title, price, property_type, location, property_details, description, highlights, status, template_source])\ntitle = Text($/title)\nprice = Text($/price)\nproperty_type = Text($/property_type, variant=\"caption\")\nlocation = Text($/location)\nproperty_details = Text($/property_details, variant=\"caption\")\ndescription = Text($/description)\nhighlights = Text($/highlights, variant=\"caption\")\nstatus = Text($/status, variant=\"caption\")\ntemplate_source = Text($/template_source, variant=\"caption\")\n</a2ui>\n",
+  "hydration_data": {
+    "title": "Cedar Ridge Craftsman",
+    "price": "$685,000",
+    "location": "18 Alder Lane, Juniper Falls, Oregon",
+    "property_type": "Single-family home",
+    "property_details": "3 bedrooms \u00b7 2 bathrooms \u00b7 1,840 sq ft \u00b7 0.18-acre lot",
+    "description": "Renovated craftsman with an open living area, updated kitchen, and a covered back deck.",
+    "highlights": "Updated kitchen \u00b7 Covered deck \u00b7 Detached studio",
+    "status": "Active"
+  },
+  "operations": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "synthetic-summary",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "content"
+          },
+          {
+            "id": "content",
+            "component": "Column",
+            "children": [
+              "title",
+              "price",
+              "property_type",
+              "location",
+              "property_details",
+              "description",
+              "highlights",
+              "status",
+              "template_source"
+            ]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": {
+              "@path": "/title"
+            }
+          },
+          {
+            "id": "price",
+            "component": "Text",
+            "text": {
+              "@path": "/price"
+            }
+          },
+          {
+            "id": "property_type",
+            "component": "Text",
+            "text": {
+              "@path": "/property_type"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "location",
+            "component": "Text",
+            "text": {
+              "@path": "/location"
+            }
+          },
+          {
+            "id": "property_details",
+            "component": "Text",
+            "text": {
+              "@path": "/property_details"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "description",
+            "component": "Text",
+            "text": {
+              "@path": "/description"
+            }
+          },
+          {
+            "id": "highlights",
+            "component": "Text",
+            "text": {
+              "@path": "/highlights"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "status",
+            "component": "Text",
+            "text": {
+              "@path": "/status"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "template_source",
+            "component": "Text",
+            "text": {
+              "@path": "/template_source"
+            },
+            "variant": "caption"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "synthetic-summary",
+        "path": "/",
+        "value": {
+          "title": "Cedar Ridge Craftsman",
+          "price": "$685,000",
+          "location": "18 Alder Lane, Juniper Falls, Oregon",
+          "property_type": "Single-family home",
+          "property_details": "3 bedrooms \u00b7 2 bathrooms \u00b7 1,840 sq ft \u00b7 0.18-acre lot",
+          "description": "Renovated craftsman with an open living area, updated kitchen, and a covered back deck.",
+          "highlights": "Updated kitchen \u00b7 Covered deck \u00b7 Detached studio",
+          "status": "Active",
+          "template_source": "Backend-authored template"
+        }
+      }
+    }
+  ]
+}

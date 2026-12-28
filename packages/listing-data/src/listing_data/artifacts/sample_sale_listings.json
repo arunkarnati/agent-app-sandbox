@@ -1,0 +1,28 @@
+{
+  "artifact_id": "sample-sale-listings-v1",
+  "artifact_type": "sale_listing_collection",
+  "synthetic": true,
+  "source": "backend-fixture",
+  "records": {
+    "LISTING-1": {
+      "title": "Cedar Ridge Craftsman",
+      "price": "$685,000",
+      "location": "18 Alder Lane, Juniper Falls, Oregon",
+      "property_type": "Single-family home",
+      "property_details": "3 bedrooms · 2 bathrooms · 1,840 sq ft · 0.18-acre lot",
+      "description": "Renovated craftsman with an open living area, updated kitchen, and a covered back deck.",
+      "highlights": "Updated kitchen · Covered deck · Detached studio",
+      "status": "Active"
+    },
+    "LISTING-2": {
+      "title": "Willow Court Bungalow",
+      "price": "$742,500",
+      "location": "6 Willow Court, Juniper Falls, Oregon",
+      "property_type": "Single-family home",
+      "property_details": "4 bedrooms · 2.5 bathrooms · 2,120 sq ft · 0.22-acre lot",
+      "description": "Bright bungalow with a finished lower level, mature garden, and a two-car garage.",
+      "highlights": "Finished lower level · Mature garden · Two-car garage",
+      "status": "Pending"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Status card",
+  "description": "createSurface defines the components; updateDataModel supplies the data later.",
+  "operations": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "playground-status-card",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          { "id": "root", "component": "Card", "child": "content" },
+          {
+            "id": "content",
+            "component": "Column",
+            "children": ["title", "summary", "status"]
+          },
+          { "id": "title", "component": "Text", "text": { "@path": "/title" } },
+          { "id": "summary", "component": "Text", "text": { "@path": "/summary" } },
+          {
+            "id": "status",
+            "component": "Text",
+            "text": { "@path": "/status" },
+            "variant": "caption"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0",
+      "updateDataModel": {
+        "surfaceId": "playground-status-card",
+        "path": "/",
+        "value": {
+          "title": "Template ready",
+          "summary": "Structure and data can arrive in separate messages.",
+          "status": "Ready"
+        }
+      }
+    }
+  ]
+}

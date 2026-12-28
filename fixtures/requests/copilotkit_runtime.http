@@ -1,0 +1,22 @@
+@runtimeUrl = http://127.0.0.1:3000/api/copilotkit
+
+### CopilotKit Runtime agent smoke
+# @name runtimeAgentSmoke
+POST {{runtimeUrl}}/agent/demo_agent/run
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "threadId": "{{$uuid}}",
+  "runId": "{{$uuid}}",
+  "messages": [
+    {
+      "id": "{{$uuid}}",
+      "role": "user",
+      "content": "Reply with exactly: CopilotKit Runtime reaches the agent."
+    }
+  ],
+  "tools": [],
+  "context": [],
+  "state": {}
+}

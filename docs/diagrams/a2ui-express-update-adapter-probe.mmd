@@ -1,0 +1,19 @@
+flowchart LR
+  Prompt[Fresh prompt in Chat] --> Model[Model writes Express source]
+  Model --> Compiler[Compiler builds v1.0 snapshot]
+  Compiler -->|includes createSurface| Snapshot[Complete A2UI snapshot]
+  Snapshot --> Adapter[Probe adapter keeps update operations]
+  Adapter --> Validator[Synthetic catalog validation]
+  Validator --> Activity[Emitted a2ui-surface activity]
+  Activity --> Messages[Current Chat run messages]
+  Activity -->|each activity| Chat[Chat activity cards]
+  Messages --> Current[Latest Chat run]
+  Current -->|save| Store[(Browser IndexedDB<br/>probeId scoped)]
+  Store --> Picker[Run picker<br/>this probe only]
+  Picker --> Replay
+  Store --> Replay
+  Replay -->|read-only message prefix| Inspector[Replay inspector source]
+  Replay --> Selected[Selected run messages]
+  Selected --> Trace[Selected run trace]
+  Selected -->|selected activities only| Surface[One main-surface-id preview]
+  Replay -.->|does not mutate| Current

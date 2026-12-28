@@ -1,0 +1,47 @@
+{
+  "name": "@agent-stack-sandbox/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "generate:smoke-prompts": "node scripts/generate-smoke-prompts.mjs",
+    "check:browser-storage": "node scripts/check-browser-storage.mjs",
+    "lint": "node scripts/check-browser-storage.mjs && oxlint .",
+    "typecheck": "tsc --noEmit",
+    "format": "oxfmt --write src scripts/check-browser-storage.mjs scripts/generate-smoke-prompts.mjs package.json tsconfig.json next.config.ts .oxlintrc.json .oxfmtrc.json",
+    "format:check": "oxfmt --check src scripts/check-browser-storage.mjs scripts/generate-smoke-prompts.mjs package.json tsconfig.json next.config.ts .oxlintrc.json .oxfmtrc.json"
+  },
+  "dependencies": {
+    "@a2ui/agent": "0.4.0",
+    "@a2ui/web_core": "0.18.0",
+    "@ag-ui/client": "1.0.5",
+    "@copilotkit/a2ui-renderer": "1.89.0",
+    "@copilotkit/react-core": "^1.89.0",
+    "@copilotkit/react-ui": "^1.89.0",
+    "@copilotkit/runtime": "^1.89.0",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@opentelemetry/api": "^1.10.0",
+    "@vercel/otel": "^2.3.0",
+    "mermaid": "12.4.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@11.3.0"
+}

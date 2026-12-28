@@ -1,0 +1,50 @@
+flowchart LR
+  Model[Outer model selects a template tool]
+  Model --> GeneratedTool[Generate or reuse template]
+  Model --> AuthoredTool[Use authored template]
+
+  GeneratedTool --> Artifact[Load and validate selected listing]
+  AuthoredTool --> Artifact
+  Artifact --> GeneratedAdapter[Prepare generated template]
+  Artifact --> AuthoredAdapter[Prepare authored template]
+  GeneratedAdapter --> GeneratedCache{Generated template cached?}
+  GeneratedCache -->|miss| Designer[Nested model receives description and field paths]
+  Designer --> GeneratedCompile[Compile and cache scaffold]
+  GeneratedCache -->|hit| GeneratedReuse[Reuse scaffold]
+
+  AuthoredAdapter --> AuthoredCache{Authored template cached?}
+  AuthoredCache -->|miss| AuthoredSource[Read backend-authored Express]
+  AuthoredSource --> AuthoredCompile[Compile and cache scaffold]
+  AuthoredCache -->|hit| AuthoredReuse[Reuse scaffold]
+
+  GeneratedCompile --> Hydrate[Build fresh data for current request]
+  GeneratedReuse --> Hydrate
+  AuthoredCompile --> Hydrate
+  AuthoredReuse --> Hydrate
+  Hydrate --> Emit[Emit A2UI updates and return tool result]
+
+  ArtifactCode["load_sale_listing_artifact()<br/>listing_data/artifacts.py"]
+  Artifact -.-> ArtifactCode
+  ToolCode["render_cached_template()<br/>render_authored_template()<br/>main.py"]
+  GeneratedTool -.-> ToolCode
+  AuthoredTool -.-> ToolCode
+  AdapterCode["SaleListingTemplateAdapter.prepare_generated()<br/>SaleListingTemplateAdapter.prepare_authored()<br/>sale_listing_templates.py"]
+  GeneratedAdapter -.-> AdapterCode
+  AuthoredAdapter -.-> AdapterCode
+  DesignerCode["generate_template_source()<br/>main.py"]
+  Designer -.-> DesignerCode
+  AuthoredSourceCode["_load_authored_sale_listing_source()<br/>sale_listing_templates.py"]
+  AuthoredSource -.-> AuthoredSourceCode
+  CacheCode["A2UITemplateService._get_or_create_template()<br/>a2ui_template_service.py"]
+  GeneratedCache -.-> CacheCode
+  AuthoredCache -.-> CacheCode
+  CompileCode["A2UITemplateService._compile_template()<br/>compile_express_source() · a2ui_compiler.py"]
+  GeneratedCompile -.-> CompileCode
+  AuthoredCompile -.-> CompileCode
+  HydrateCode["A2UITemplateService._prepare_template()<br/>a2ui_template_service.py"]
+  Hydrate -.-> HydrateCode
+  EmitCode["emit_template_result()<br/>main.py"]
+  Emit -.-> EmitCode
+
+  classDef codeNote fill:#f8fafc,stroke:#94a3b8,color:#334155
+  class ArtifactCode,ToolCode,AdapterCode,DesignerCode,AuthoredSourceCode,CacheCode,CompileCode,HydrateCode,EmitCode codeNote

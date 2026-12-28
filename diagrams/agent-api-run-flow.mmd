@@ -1,0 +1,34 @@
+flowchart TB
+  accTitle: Agent API run flow
+  accDescr: An AG-UI request enters the FastAPI host, then Pydantic AI runs the agent loop using pydantic-graph to coordinate model requests and in-process tool execution. Tool events and the final response stream back through the AG-UI adapter.
+
+  Caller["AG-UI caller<br/>CopilotKit Runtime or MCP run_agent"]
+
+  subgraph Host["agent-api process: host and runtime"]
+    Route["FastAPI route<br/>POST / or probe-scoped A2UI route"]
+    Adapter["AGUIAdapter<br/>request-to-run and event stream"]
+    Dependencies["Run dependencies<br/>default or synthetic catalog"]
+
+    subgraph AgentRun["Pydantic AI agent run"]
+      Agent["Agent<br/>model, instructions, registered tools"]
+      Graph["pydantic-graph<br/>execution state machine"]
+      ModelRequest["Model request"]
+      Gemini["Gemini API"]
+      Dispatch["Tool dispatch<br/>validate arguments"]
+      Tool["Registered Python tool<br/>executes in agent-api process"]
+      ToolResult["Tool result"]
+
+      Agent --> Graph
+      Graph --> ModelRequest --> Gemini
+      Gemini -->|"tool call or final response"| Graph
+      Graph -->|"tool requested"| Dispatch --> Tool --> ToolResult --> Graph
+    end
+
+    Route --> Adapter --> Agent
+    Route -.-> Dependencies --> Agent
+    Graph -->|"final response"| Adapter
+    Tool -.->|"ctx.emit(): AG-UI activity"| Adapter
+  end
+
+  Caller -->|"AG-UI request"| Route
+  Adapter -->|"AG-UI event stream"| Caller

@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph Browser
+    Prompt[User prompt] --> Chat[CopilotKit chat]
+    Messages[Agent messages] --> Chat
+    Messages --> Hook[Surface update hook]
+    Hook --> Preview[A2UI surface preview]
+    Messages --> Inspector[Template cache inspector]
+  end
+  subgraph NextServer[Next.js server]
+    Runtime[CopilotKit runtime] --> HttpAgent[HttpAgent]
+  end
+  subgraph Backend[FastAPI backend]
+    Adapter[AG-UI adapter] --> Agent[Pydantic AI agent]
+    Agent --> Tool[Selected template tool]
+    Tool --> Cache[Template cache and hydration]
+    Cache --> ToolResult[Tool result and activity snapshots]
+    ToolResult --> Agent
+    Cache -->|generated cache miss| Designer[Nested template designer agent]
+  end
+  subgraph ModelService[Google AI Studio]
+    Model[Gemini model API]
+  end
+  Chat -->|run request| Runtime
+  HttpAgent -->|HTTP AG-UI request| Adapter
+  Adapter -->|AG-UI event stream| HttpAgent
+  Runtime -->|agent messages| Messages
+  Agent -->|model request| Model
+  Model -->|tool call| Agent
+  Designer -->|model request| Model
+  Model -->|generated Express source| Designer
+  Tool -->|emit cumulative snapshots| Adapter

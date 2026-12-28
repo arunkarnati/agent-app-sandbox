@@ -1,0 +1,57 @@
+{
+  "title": "Feedback form",
+  "description": "A TextField updates local surface data; the button dispatches an inspectable A2UI action.",
+  "operations": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "playground-feedback-form",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          { "id": "root", "component": "Card", "child": "content" },
+          {
+            "id": "content",
+            "component": "Column",
+            "children": ["title", "feedback", "submit"]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": { "@path": "/title" }
+          },
+          {
+            "id": "feedback",
+            "component": "TextField",
+            "label": { "@path": "/fieldLabel" },
+            "value": { "@path": "/feedback" },
+            "placeholder": { "@path": "/placeholder" }
+          },
+          {
+            "id": "submit",
+            "component": "Button",
+            "child": "submitLabel",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "submit_feedback",
+                "context": { "feedback": { "@path": "/feedback" } }
+              }
+            }
+          },
+          {
+            "id": "submitLabel",
+            "component": "Text",
+            "text": { "@path": "/submitLabel" }
+          }
+        ],
+        "dataModel": {
+          "title": "Share feedback",
+          "fieldLabel": "Your note",
+          "feedback": "The preview is clear and easy to follow.",
+          "placeholder": "Type a short note",
+          "submitLabel": "Submit feedback"
+        }
+      }
+    }
+  ]
+}

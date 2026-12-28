@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.probe-chat-message-view [data-tool-name] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.probe-chat-message-view [data-tool-name] > div,
+.probe-chat-message-view [data-tool-name] > div > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.probe-chat-message-view [data-tool-name] pre {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.service-guide-markdown {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.service-guide-markdown :where(h1, h2, h3, h4) {
+  margin: 1.75em 0 0.6em;
+  color: #0f172a;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.service-guide-markdown h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+.service-guide-markdown h2 {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.35em;
+  font-size: 1.5rem;
+}
+
+.service-guide-markdown h3 {
+  font-size: 1.2rem;
+}
+
+.service-guide-markdown p,
+.service-guide-markdown ul,
+.service-guide-markdown ol,
+.service-guide-markdown blockquote,
+.service-guide-markdown pre {
+  margin: 1em 0;
+}
+
+.service-guide-markdown ul,
+.service-guide-markdown ol {
+  padding-left: 1.5rem;
+}
+
+.service-guide-markdown ul {
+  list-style: disc;
+}
+
+.service-guide-markdown ol {
+  list-style: decimal;
+}
+
+.service-guide-markdown li + li {
+  margin-top: 0.35em;
+}
+
+.service-guide-markdown a {
+  color: #4338ca;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.service-guide-markdown pre {
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  padding: 1rem;
+  color: #f8fafc;
+}
+
+.service-guide-markdown :not(pre) > code {
+  border-radius: 0.25rem;
+  background: #f1f5f9;
+  padding: 0.1em 0.3em;
+  font-size: 0.9em;
+}
+
+.service-guide-markdown blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1rem;
+  color: #475569;
+}
+
+.service-guide-markdown table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.service-guide-markdown th,
+.service-guide-markdown td {
+  border: 1px solid #e2e8f0;
+  padding: 0.625rem 0.75rem;
+  vertical-align: top;
+}
+
+.service-guide-markdown th {
+  background: #f8fafc;
+  font-weight: 650;
+}

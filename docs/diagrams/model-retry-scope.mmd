@@ -1,0 +1,27 @@
+flowchart TD
+    A[build_express_page emits scaffold once] --> B[Run section designers concurrently]
+    B --> C[_design_section_update for one section]
+    C --> D[Call section_designer with section, scaffold, and prior feedback]
+    D --> E[Extract source, validate scope, and compile]
+    E --> F{Valid?}
+    F -->|Yes| G[Emit this section update]
+    G --> H[Mark section complete]
+    F -->|No| I[Catch ModelRetry or ValueError]
+    I --> J{Attempts left in local loop?}
+    J -->|Yes| K[Store error as feedback]
+    K --> D
+    J -->|No| L[Mark this section failed]
+    H --> M[Other section work continues independently]
+    L --> M
+
+    N[Different path: tool raises ModelRetry] --> O[Pydantic AI returns error feedback to calling model]
+    O --> P{Tool retry budget remains?}
+    P -->|Yes| Q[Model may call tool again]
+    P -->|No| R[Tool retry limit is exhausted]
+
+    classDef success fill:#dcfce7,stroke:#15803d,color:#052e16
+    classDef retry fill:#fef3c7,stroke:#b45309,color:#451a03
+    classDef failed fill:#fee2e2,stroke:#b91c1c,color:#450a0a
+    class G,H success
+    class I,J,K,O,P,Q retry
+    class L,R failed

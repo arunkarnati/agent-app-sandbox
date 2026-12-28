@@ -1,0 +1,44 @@
+# $schema: ../../schemas/mcp-request-v3.schema.json
+$kind: mcp-request
+id: 8fa03a838ba8ac017a65469c
+transport: sse
+settings:
+  version: auto
+description: Verify server discovery and a sample listing lookup over Streamable HTTP.
+message: '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_sample_sale_listing","arguments":{"record_id":"LISTING-1"}}}'
+scripts:
+  - type: afterConnect
+    code: |
+      pm.test("server identifies itself", () => {
+        pm.expect(pm.response.server.name).to.eql("Agent Tools MCP");
+      });
+
+      const tools = pm.response.tools.map((tool) => tool.name);
+      pm.test("server advertises both listing tools", () => {
+        pm.expect(tools).to.include("list_sample_sale_listings");
+        pm.expect(tools).to.include("get_sample_sale_listing");
+      });
+
+      const getListing = pm.response.tools.find(
+        (tool) => tool.name === "get_sample_sale_listing",
+      );
+      pm.test("listing lookup requires a record ID", () => {
+        pm.expect(getListing.inputSchema.required).to.include("record_id");
+      });
+    language: text/javascript
+  - type: afterResponse
+    code: |
+      const result = pm.response.result;
+      pm.test("sample listing lookup succeeds", () => {
+        pm.expect(result.isError).to.eql(false);
+      });
+
+      const listing = result.structuredContent;
+      pm.test("sample listing is synthetic and identified", () => {
+        pm.expect(listing.record_id).to.eql("LISTING-1");
+        pm.expect(listing.synthetic).to.eql(true);
+        pm.expect(listing.data.title).to.eql("Cedar Ridge Craftsman");
+      });
+    language: text/javascript
+url: http://127.0.0.1:8000/mcp
+name: smoke-check-agent-tools-mcp

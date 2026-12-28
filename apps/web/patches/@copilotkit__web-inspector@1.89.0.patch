@@ -1,0 +1,62 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 910a370a25b14fe469a7c38888be8ff7f58a79b0..e5b254a61ef97cdbbf2cb6ab5ed7f2b3fa34191c 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -9834,6 +9834,8 @@ var WebInspectorElement = class WebInspectorElement extends LitElement {
+             src=${inspector_logo_kite_default}
+             alt="Inspector logo"
+             class="cpk-launcher-mark h-6 w-auto"
++            width="24"
++            height="24"
+             loading="lazy"
+           />
+           ${activeSignal !== null ? html`<span
+@@ -11584,6 +11586,8 @@ var WebInspectorElement = class WebInspectorElement extends LitElement {
+                   src=${inspector_logo_default}
+                   alt="CopilotKit"
+                   class="inspector-account-logo h-6 w-auto"
++                  width="136"
++                  height="26"
+                   loading="lazy"
+                 />
+                 <img
+@@ -11591,6 +11595,8 @@ var WebInspectorElement = class WebInspectorElement extends LitElement {
+                   alt=""
+                   aria-hidden="true"
+                   class="inspector-account-logo-accent h-6 w-auto"
++                  width="136"
++                  height="26"
+                   loading="lazy"
+                 />
+               </div>
+diff --git a/dist/index.umd.js b/dist/index.umd.js
+index 18bcd59ad88bc2bd360bb545e9162b4806fcd11b..137f29968e856ee148d4b0c4f83e60884b7fa6a3 100644
+--- a/dist/index.umd.js
++++ b/dist/index.umd.js
+@@ -12760,6 +12760,8 @@ ${(0, lit_directives_unsafe_html_js.unsafeHTML)(highlightedJson(parsed))}</pre
+             src=${inspector_logo_kite_default}
+             alt="Inspector logo"
+             class="cpk-launcher-mark h-6 w-auto"
++            width="24"
++            height="24"
+             loading="lazy"
+           />
+           ${activeSignal !== null ? lit.html`<span
+@@ -14540,6 +14542,8 @@ ${(0, lit_directives_unsafe_html_js.unsafeHTML)(highlightedJson(parsed))}</pre
+                   src=${inspector_logo_default}
+                   alt="CopilotKit"
+                   class="inspector-account-logo h-6 w-auto"
++                  width="136"
++                  height="26"
+                   loading="lazy"
+                 />
+                 <img
+@@ -14547,6 +14551,8 @@ ${(0, lit_directives_unsafe_html_js.unsafeHTML)(highlightedJson(parsed))}</pre
+                   alt=""
+                   aria-hidden="true"
+                   class="inspector-account-logo-accent h-6 w-auto"
++                  width="136"
++                  height="26"
+                   loading="lazy"
+                 />
+               </div>

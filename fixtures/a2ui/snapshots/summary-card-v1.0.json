@@ -1,0 +1,34 @@
+{
+  "title": "Summary card",
+  "description": "One createSurface message carries the component structure and initial data together.",
+  "operations": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "playground-summary-card",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          { "id": "root", "component": "Card", "child": "content" },
+          {
+            "id": "content",
+            "component": "Column",
+            "children": ["title", "summary", "status"]
+          },
+          { "id": "title", "component": "Text", "text": { "@path": "/title" } },
+          { "id": "summary", "component": "Text", "text": { "@path": "/summary" } },
+          {
+            "id": "status",
+            "component": "Text",
+            "text": { "@path": "/status" },
+            "variant": "caption"
+          }
+        ],
+        "dataModel": {
+          "title": "Cedar Workspace",
+          "summary": "Synthetic data rendered from a v1.0 snapshot.",
+          "status": "Sample"
+        }
+      }
+    }
+  ]
+}
